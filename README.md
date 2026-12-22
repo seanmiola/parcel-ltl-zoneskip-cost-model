@@ -1,2 +1,14 @@
-# parcel-ltl-zoneskip-cost-model
-T-SQL transportation cost model analyzing dimensional weight, fuel surcharge tiers, accessorial exposure, and LTL zone-skip consolidation savings
+# Parcel & LTL Zone-Skip, Dimensional Weight & Fuel Surcharge Model (T-SQL)
+
+## Overview
+A relational transportation cost and network routing model built in **T-SQL** that calculates dimensional weight penalties, isolates residential and oversize accessorial exposure, tracks multi-carrier fuel surcharge spend, and evaluates breakeven consolidation savings for **LTL zone-skipping** versus direct parcel shipping.
+
+## Business Problem
+High-zone parcel shipments suffer from compounding dimensional weight markups, oversize handling fees, and fuel surcharges—yet consolidating into LTL zone-skip linehaul only saves money once lane package density clears fixed linehaul breakeven thresholds.
+
+## Solution Architecture
+1. **Dimensional Weight & Accessorial Engine (`01_schema.sql` & `03_rate_and_zoneskip_analysis.sql`):** Computes billable weight (`CEILING((L * W * H) / 139)` vs. actual weight), isolates dimensional weight penalties, and calculates exact residential, oversize, and percentage-based fuel surcharge costs per package.
+2. **Zone-Skip Breakeven & Routing Model:** Compares total direct parcel spend against consolidated LTL linehaul plus destination local-injection fees (`LTL_LinehaulCost + PackageCount * LocalInjectionFeePerPkg`) to flag whether a lane has enough density to justify zone-skipping.
+
+## Tools Used
+* **T-SQL / Azure SQL Database** (Common Table Expressions, `CEILING()` dimensional math, conditional fee logic, breakeven modeling)
